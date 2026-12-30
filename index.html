@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081426">
+  <meta name="description" content="Naveed Aziz AI — an all-in-one AI assistant.">
+  <title>Naveed Aziz AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N<span>AI</span></div>
+        <div><strong>NAVEED AZIZ</strong><small>AI WORKSPACE</small></div>
+      </div>
+      <button class="new-chat" id="newChatBtn">＋ New conversation</button>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-item active" data-mode="chat"><span>✦</span> AI Chat</button>
+        <button class="nav-item" data-mode="writer"><span>✎</span> AI Writer</button>
+        <button class="nav-item" data-mode="coding"><span>⌘</span> Coding Assistant</button>
+        <button class="nav-item" data-mode="research"><span>⌕</span> Research Assistant</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Workspace ready</b><small id="connectionText">Checking connection…</small></div></div>
+        <div class="profile"><div class="avatar">NA</div><div><b>Naveed Aziz AI</b><small>Personal workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">YOUR INTELLIGENT WORKSPACE</span><h1 id="pageTitle">AI Chat</h1></div>
+        <label class="language-wrap"><span>Language</span>
+          <select id="languageSelect" aria-label="Response language">
+            <option>Auto</option><option>English</option><option>Roman Urdu</option><option>Urdu</option>
+          </select>
+        </label>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <p class="eyebrow">WELCOME TO YOUR AI WORKSPACE</p>
+          <h2>What can I help<br><em>you build today?</em></h2>
+          <p class="welcome-copy">Ask a question, create something, or work through a problem. Choose a mode to guide the assistant.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me plan a professional website for my business."><span>◈</span><b>Plan a website</b><small>Structure, pages and features</small></button>
+            <button class="suggestion" data-prompt="Explain an AI agent in simple Roman Urdu with an example."><span>✧</span><b>Learn AI</b><small>Understand a new concept</small></button>
+            <button class="suggestion" data-prompt="Help me debug this code. I will paste it next."><span>⌘</span><b>Fix some code</b><small>Understand and solve errors</small></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div class="composer">
+          <textarea id="messageInput" rows="1" maxlength="6000" placeholder="Message Naveed Aziz AI…" aria-label="Write a message"></textarea>
+          <div class="composer-foot">
+            <span class="mode-hint" id="modeHint">✦ General assistant</span>
+            <button class="send-btn" id="sendBtn" aria-label="Send message"><span>Send</span> ↑</button>
+          </div>
+        </div>
+        <p class="disclaimer">AI can make mistakes. Verify important information before acting on it.</p>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
